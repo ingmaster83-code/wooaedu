@@ -11,6 +11,11 @@ layout: default
     <span>›</span>
     <a href="/region/{{ page.doShort | uri_escape }}/">{{ page.doShort }}</a>
     <span>›</span>
+    {% assign c_last = page.sigungu | slice: -1 %}<!-- hub-crumb -->
+    {% if page.doShort != "세종" and c_last == "시" or page.doShort != "세종" and c_last == "군" or page.doShort != "세종" and c_last == "구" %}
+    <a href="/region/{{ page.doShort }}/{{ page.sigungu | replace: ' ', '-' }}/">{{ page.sigungu }}</a>
+    <span>›</span>
+    {% endif %}
     <span>{{ page.orgName }}</span>
   </nav>
 
